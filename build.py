@@ -593,7 +593,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
       <div class="hero__over">
         <div>
           <h1 id="hero-h">Timothy Lee, mechanical engineer</h1>
-          <p class="hero__lead">I'm finishing my mechanical engineering degree at Northeastern this fall. I design and build drones, soft robots and vacuum parts, and the airflow part I designed at SharkNinja is headed for a projected 500,000 units.</p>
+          <p class="hero__lead">I'm finishing my mechanical engineering degree at Northeastern this spring. I've designed and built drones, soft robots and vacuum parts, and my SharkNinja airflow part is headed for a projected 500,000 units.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#projects">My projects{ARROW}</a><a class="btn btn--secondary" href="#experience">My work experience</a></div>
         </div>
       </div>
@@ -634,7 +634,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 <section class="section" id="about" aria-labelledby="about-h">
   <div class="wrap grid grid--top">
     <div class="span-6">
-      <div class="section-head"><h2 id="about-h">About me</h2><p>I'm from Boston and finishing my mechanical engineering degree at Northeastern this fall.</p></div>
+      <div class="section-head"><h2 id="about-h">About me</h2><p>I'm from Boston and finishing my mechanical engineering degree at Northeastern this spring.</p></div>
       <div class="about-copy">
         <p>At school I'm in NURobotics and Rev, an entrepreneurship club. Outside class I hike, camp, travel and play spikeball and table tennis. Next I want to learn as much as I can in industry, then start a tech company.</p>
       </div>
