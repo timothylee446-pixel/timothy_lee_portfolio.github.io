@@ -649,7 +649,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
     <div class="span-6">
       <div class="section-head"><h2 id="about-h">About Timothy</h2><p>Third-year mechanical engineering student at Northeastern University, from Boston.</p></div>
       <div class="about-copy">
-        <p>At school I'm in AerospaceNU and Rev, an entrepreneurship club. Outside class I hike, camp, travel and play spikeball and table tennis. Next I want to learn as much as I can in industry, then start a tech company.</p>
+        <p>At school I'm in NURobotics and Rev, an entrepreneurship club. Outside class I hike, camp, travel and play spikeball and table tennis. Next I want to learn as much as I can in industry, then start a tech company.</p>
       </div>
       <ul class="rows rows--spec">
         <li><span class="rows__name">Tools</span><span class="rows__value">SolidWorks, Fusion 360, FEA, AutoCAD</span></li>
