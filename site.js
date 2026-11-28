@@ -96,4 +96,12 @@ if(document.querySelector('.prose') && window.HTMLDialogElement){
     if(e.key==='ArrowRight') show(idx+1);
   });
 }
+
+// Side-project pictures load lazily, then all at once as their section comes near, so the swap on hover is instant.
+var peek=document.querySelector('[data-peek]');
+if(peek && 'IntersectionObserver' in window){
+  var po=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ po.disconnect();
+    peek.querySelectorAll('img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } },{rootMargin:'800px 0px'});
+  po.observe(peek);
+}
 })();

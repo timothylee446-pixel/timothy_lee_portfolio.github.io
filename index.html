@@ -1,108 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio | Timothy Lee</title>
-<meta name="description" content="Timothy Lee, mechanical engineering student at Northeastern University. Drones, soft robotics, and consumer product design.">
-<meta name="theme-color" content="#FBFBF9">
-<meta property="og:title" content="Portfolio | Timothy Lee">
-<meta property="og:description" content="Timothy Lee, mechanical engineering student at Northeastern University. Drones, soft robotics, and consumer product design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timothy Lee: mechanical engineering student at Northeastern University</title>
+<meta name="description" content="Portfolio of Timothy Lee, a mechanical engineering student at Northeastern: drones, soft robots, and co-ops at SharkNinja and Notch.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181B'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='600' text-anchor='middle' fill='%23FFFFFF'%3ETL%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Timothy Lee: mechanical engineering student at Northeastern University">
+<meta property="og:description" content="Portfolio of Timothy Lee, a mechanical engineering student at Northeastern: drones, soft robots, and co-ops at SharkNinja and Notch.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css?v=599a58e0">
+<link rel="stylesheet" href="assets/ui/cards.css?v=31683a9c">
+<link rel="stylesheet" href="assets/motion/motion.css?v=25bb54f8">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css?v=e6b13cc3">
+<link rel="stylesheet" href="assets/layout/layout.css?v=a3860bdd">
+<link rel="stylesheet" href="assets/icons/icon.css?v=0842f1db">
+<style>
+:root {
+  --p-bg: #f6f1e7; --p-surface: #ebe3d4; --p-ink: #2b241e; --p-muted: #6a5f54;
+  --p-accent: #a3472b; --p-accent-ink: #ffffff; --p-action: #a3472b; --p-action-ink: #ffffff;
+  --p-inv-bg: #2b241e; --p-inv-surface: #37302a; --p-inv-ink: #f6f1e7; --p-inv-muted: #a29c94;
+  --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="site.css?v=c4aac7b6">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2ed9bc1a-4ee3-46d4-aca5-d03093c6ba17" data-domains="timothylee446-pixel.github.io"></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="top-in">
-  <a class="brand" href="index.html">Timothy Lee</a>
-  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="projects.html">Projects</a><a href="index.html#about">About</a><span class="sep opt" aria-hidden="true"></span><a class="opt" href="mailto:lee.tim@northeastern.edu" title="lee.tim@northeastern.edu">Email</a><a class="opt" href="https://www.linkedin.com/in/timothy-lee-6a5a56290/" target="_blank" rel="noopener">LinkedIn</a></nav>
-</div></header>
-<main id="main">
-<section class="wrap intro">
-  <h1>Timothy Lee</h1>
-  <p class="intro-sub">Mechanical engineering student at Northeastern University. I design and build drones, soft robots, and consumer products, from first CAD model to tested hardware.</p>
-  <ul class="intro-facts"><li>Co-ops at SharkNinja and Notch</li><li>2 patents pending</li><li>$1,500 PEAK research grant</li></ul>
-  <p class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="mailto:lee.tim@northeastern.edu">Email me</a></p>
-</section>
-<div class="wrap shots"><a class="shot" href="hexacopter.html"><img src="images/hexa-assembly-1.jpg" alt="Hexacopter frame assembled with motors and flight hardware"></a><a class="shot" href="pneumatic-gripper.html"><img src="images/gripper-final-1.jpg" alt="Cast silicone soft gripper wired to its pump"></a><a class="shot" href="assistive-powder-board.html"><img src="images/powder-wiring.jpg" alt="Infrared sensors being wired into the powder board"></a></div>
-<section class="section wrap" id="work">
-  <div class="sec-head"><h2>Experience</h2></div>
-  <div class="xps"><a class="xp" href="notch.html">
-  <span class="xp-logo"><img src="images/notch-logo.jpg" alt="Notch logo" loading="lazy"></span>
-  <span class="xp-head"><span class="xp-t">Notch</span><span class="xp-role">Mechanical engineering co-op</span></span>
-  <span class="xp-text"><span class="xp-d">Replaced brittle radomes, automated a paint process, and built a ventilated fume enclosure.</span><span class="tags">Composites · CNC · G-code · Fusion 360</span></span>
-  <span class="xp-go">Case study <span aria-hidden="true">→</span></span>
-</a><a class="xp" href="sharkninja.html">
-  <span class="xp-logo"><img src="images/sharkninja-logo.jpg" alt="SharkNinja logo" loading="lazy"></span>
-  <span class="xp-head"><span class="xp-t">SharkNinja</span><span class="xp-role">Mechanical engineering co-op</span></span>
-  <span class="xp-text"><span class="xp-d">A patented airflow component headed for 500,000 units, Tesla-valve nozzle research, and test development.</span><span class="tags">DFM · Fluids · Testing · Patent</span></span>
-  <span class="xp-go">Case study <span aria-hidden="true">→</span></span>
-</a></div>
-</section>
-<section class="section wrap" id="projects">
-  <div class="sec-head"><h2>Projects</h2><a class="sec-link" href="projects.html">All projects →</a></div>
-  <div class="cards"><a class="card" href="cas.html">
-  <span class="card-media"><img src="images/cas-cad.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>CAS</span><span class="status">Ongoing</span></span>
-  <span class="card-d">Contamination-aware sampling robot that takes water samples, then cleans and verifies its own sampling tool.</span><span class="tags">Robotics · Fluid systems · Patent pending</span>
-</a><a class="card" href="vtol.html">
-  <span class="card-media"><img src="images/vtol-hero.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>VTOL</span></span>
-  <span class="card-d">Quadcopter VTOL UAV with an FEA-validated wing structure.</span><span class="tags">Aircraft · FEA · SolidWorks</span>
-</a><a class="card" href="hexacopter.html">
-  <span class="card-media"><img src="images/hexa-hero.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Hexacopter</span></span>
-  <span class="card-d">Drone frame for a 20 lb payload, plus a modular tool-changing system.</span><span class="tags">Drones · Mechanisms · Vibration</span>
-</a><a class="card" href="pneumatic-gripper.html">
-  <span class="card-media"><img src="images/gripper-final-1.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Pneumatic Gripper</span></span>
-  <span class="card-d">Soft robotic gripper for a drone, funded by a $1,500 PEAK grant.</span><span class="tags">Soft robotics · Molding · Research</span>
-</a><a class="card" href="assistive-powder-board.html">
-  <span class="card-media"><img src="images/powder-hero.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Assistive Powder Board</span></span>
-  <span class="card-d">Low-cost powder board that motivates children in wheelchairs to do physical therapy.</span><span class="tags">Client work · Woodworking · Sensors</span>
-</a><a class="card" href="whistle-controlled-decorations.html">
-  <span class="card-media"><img src="images/whistle-hero.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Whistle Controlled Decorations</span></span>
-  <span class="card-d">Arduino circuit that switches a light strip when I whistle.</span><span class="tags">Arduino · IR · Circuits</span>
-</a><a class="card" href="gravity-gambit-game.html">
-  <span class="card-media"><img src="images/gambit-hero.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Gravity Gambit</span></span>
-  <span class="card-d">Two-player plinko and target game with automatic scoring.</span><span class="tags">Laser cutting · AutoCAD · Teamwork</span>
-</a><a class="card" href="chess-set.html">
-  <span class="card-media"><img src="images/chess-hero-1.jpg" alt="" loading="lazy" data-thumb></span>
-  <span class="card-t"><span>Chess Set</span></span>
-  <span class="card-d">SolidWorks chess set themed on famous buildings.</span><span class="tags">SolidWorks · Surfacing</span>
-</a></div>
-</section>
-<section class="section wrap about" id="about">
-  <div class="sec-head"><h2>About</h2></div>
-  <div class="about-grid">
-  <figure class="portrait"><img src="images/me.jpg" alt="Timothy Lee" data-name="me.jpg"></figure>
-  <div class="about-body">
-    <p class="about-lead">I'm a third-year mechanical engineering major at Northeastern University, from Boston, Massachusetts.</p>
-    <p>I love throwing myself into new things, which has led me to hiking, camping, travel, competitive spikeball, table tennis, and other sports. At school I'm an active member of AerospaceNU and Rev, an entrepreneurship club.</p>
-    <p>My first co-op was at SharkNinja, working on corded vacuums. My proudest achievement there was inventing a patented component that greatly improved the performance of a headlining Shark product.</p>
-    <p>Next I want to learn as much as I can in industry, then take those skills out on my own and start a tech company.</p>
-    <dl class="facts">
-      <div><dt>Clubs</dt><dd>NURobotics, Rev</dd></div>
-      <div><dt>Tools</dt><dd>SolidWorks, Fusion 360, FEA, AutoCAD, 3D printing, CNC, laser cutting, Arduino, Python</dd></div>
-      <div><dt>Outside work</dt><dd>Hiking, camping, travel, spikeball, table tennis</dd></div>
-    </dl>
+<body>
+<!-- type: service
+     deal: hero film (photograph), nav nav-mega, close close-type, footer footer-columns, rhythm dark-band, buttons tonal, mark stack, grounds none
+     moments: picture-develops on the About portrait -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Timothy Lee</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3"><p class="t-label">Drones and robots</p><a href="cas.html">CAS<span>Robotics</span></a><a href="vtol.html">VTOL<span>Aircraft</span></a><a href="hexacopter.html">Hexacopter<span>Drones</span></a><a href="pneumatic-gripper.html">Pneumatic Gripper<span>Soft robotics</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Client work and side projects</p><a href="assistive-powder-board.html">Assistive Powder Board<span>Client project</span></a><a href="whistle-controlled-decorations.html">Whistle Controlled Decorations<span>Arduino</span></a><a href="gravity-gambit-game.html">Gravity Gambit<span>Team build</span></a><a href="chess-set.html">Chess Set<span>SolidWorks</span></a></div>
+            <a class="menu-card span-3 start-10" href="pneumatic-gripper.html">
+              <div class="panel"><img class="frame__img" src="images/gripper-final-2.jpg" srcset="images/sm/gripper-final-2.jpg 320w, images/gripper-final-2.jpg 1112w" sizes="300px" alt="Gear-driven hub of the soft gripper in CAD" width="1112" height="727" loading="lazy"></div>
+              <span class="t-card">Pneumatic Gripper</span>
+              <span class="t-small muted">Funded by a $1,500 PEAK grant</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:lee.tim@northeastern.edu">Email Timothy</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
+<main id="top">
+<section class="hero hero--film" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <div class="hero__media hero__fill">
+      <img src="images/hexa-assembly-1.jpg" alt="Hexacopter frame on a lab bench, assembled with its motors, landing legs and flight electronics" width="1536" height="1309" fetchpriority="high" style="--ly-pos: 50% 45%; --ly-pos-phone: 50% 30%">
+      <div class="hero__over">
+        <div>
+          <h1 id="hero-h">Timothy Lee, mechanical engineer</h1>
+          <p class="hero__lead">Third-year mechanical engineering student at Northeastern. I design and build drones, soft robots and vacuum parts. Steel molds are cut for my SharkNinja airflow part, projected at 500,000 units.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:lee.tim@northeastern.edu">Email Timothy<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="experience" aria-labelledby="xp-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="xp-h">Co-ops at Notch and SharkNinja</h2><p>Two mechanical engineering co-ops, each written up as a case study.</p></div>
+    <div class="grid grid--top">
+      <ul class="rows xp-rows span-6"><li><a class="rows__name" href="notch.html">Notch</a><img class="xp-logo rows__value" src="images/notch-logo.jpg" alt="Notch logo" width="200" height="200" loading="lazy"><span class="xp-role">Mechanical engineering co-op</span><p>Replaced brittle radomes, automated a paint process, and built a ventilated fume enclosure.</p><a class="link" href="notch.html">Read the Notch case study</a></li><li><a class="rows__name" href="sharkninja.html">SharkNinja</a><img class="xp-logo rows__value" src="images/sharkninja-logo.jpg" srcset="images/sm/sharkninja-logo.jpg 192w, images/sharkninja-logo.jpg 860w" sizes="96px" alt="SharkNinja logo" width="860" height="235" loading="lazy"><span class="xp-role">Mechanical engineering co-op</span><p>A patented airflow component headed for 500,000 units, Tesla-valve nozzle research, and test development.</p><a class="link" href="sharkninja.html">Read the SharkNinja case study</a></li></ul>
+      <div class="frame frame--photo xp-photo span-6 start-7"><img class="frame__img" src="images/sn-castellation-2.jpg" srcset="images/sm/sn-castellation-2.jpg 480w, images/sn-castellation-2.jpg 951w" sizes="(max-width: 1023px) 100vw, 628px" alt="Castellated vacuum nozzle prototype clamped in a test rig at SharkNinja" width="951" height="569" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-inverse" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="section-head section-head--split"><div><h2 id="projects-h">Drones and robots built at Northeastern</h2><p>Two aircraft, a sampling robot with a patent pending, and a soft gripper cast in silicone.</p></div><a class="link" href="projects.html">See all projects</a></div>
+    <div class="grid grid--top">
+      <ul class="proj-rows span-6"><li><a class="proj-row" href="cas.html"><span class="proj-row__text"><span class="proj-row__head"><h3>CAS</h3><span class="proj-row__status">Ongoing</span></span><span class="proj-row__d">Contamination-aware sampling robot that takes water samples, then cleans and verifies its own sampling tool.</span></span><span class="proj-row__media"><img src="images/cas-cad.jpg" srcset="images/sm/cas-cad.jpg 320w, images/cas-cad.jpg 686w" sizes="(max-width: 639px) 96px, 160px" alt="" width="686" height="791" loading="lazy"></span></a></li><li><a class="proj-row" href="vtol.html"><span class="proj-row__text"><span class="proj-row__head"><h3>VTOL</h3></span><span class="proj-row__d">Quadcopter VTOL UAV with an FEA-validated wing structure.</span></span><span class="proj-row__media"><img src="images/vtol-hero.jpg" srcset="images/sm/vtol-hero.jpg 320w, images/vtol-hero.jpg 1641w" sizes="(max-width: 639px) 96px, 160px" alt="" width="1641" height="922" loading="lazy"></span></a></li><li><a class="proj-row" href="hexacopter.html"><span class="proj-row__text"><span class="proj-row__head"><h3>Hexacopter</h3></span><span class="proj-row__d">Drone frame for a 20 lb payload, plus a modular tool-changing system.</span></span><span class="proj-row__media"><img src="images/hexa-hero.jpg" srcset="images/sm/hexa-hero.jpg 320w, images/hexa-hero.jpg 867w" sizes="(max-width: 639px) 96px, 160px" alt="" width="867" height="652" loading="lazy"></span></a></li></ul>
+      <a class="tile span-6 start-7" href="pneumatic-gripper.html"><div class="tile__media"><img src="images/gripper-final-1.jpg" srcset="images/sm/gripper-final-1.jpg 480w, images/gripper-final-1.jpg 805w" sizes="(max-width: 1023px) 100vw, 628px" alt="" width="805" height="577" loading="lazy"></div><div class="tile__head"><h3>Pneumatic Gripper</h3><span class="tile__price">$1,500 PEAK grant</span></div><p>Soft robotic gripper for a drone, cast in 30A silicone from molds I designed.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="builds" aria-labelledby="builds-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="builds-h">Client work and side projects</h2><p>A powder board for a physical therapy client, and three builds from class and home.</p></div>
+    <div class="grid grid--top" data-peek>
+      <ul class="rows span-6"><li data-peek-to="assistive-powder-board"><a class="rows__name" href="assistive-powder-board.html">Assistive Powder Board</a><p>Low-cost physical therapy board for children in wheelchairs.</p><span class="rows__value">Client project</span></li><li data-peek-to="whistle-controlled-decorations"><a class="rows__name" href="whistle-controlled-decorations.html">Whistle Controlled Decorations</a><p>Arduino circuit that switches my lights when I whistle.</p><span class="rows__value">Arduino</span></li><li data-peek-to="gravity-gambit-game"><a class="rows__name" href="gravity-gambit-game.html">Gravity Gambit</a><p>Two-player plinko and target game that scores itself.</p><span class="rows__value">Team build</span></li><li data-peek-to="chess-set"><a class="rows__name" href="chess-set.html">Chess Set</a><p>SolidWorks chess set modeled on famous buildings.</p><span class="rows__value">SolidWorks</span></li></ul>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="images/powder-hero.jpg" alt="Assistive Powder Board" width="589" height="331" loading="lazy" data-peek-for="assistive-powder-board"><img class="frame__img" src="images/whistle-hero.jpg" srcset="images/sm/whistle-hero.jpg 640w, images/whistle-hero.jpg 860w" sizes="(max-width: 1023px) 100vw, 628px" alt="Whistle Controlled Decorations" width="860" height="483" loading="lazy" data-peek-for="whistle-controlled-decorations" hidden><img class="frame__img" src="images/gambit-hero.jpg" srcset="images/sm/gambit-hero.jpg 640w, images/gambit-hero.jpg 1164w" sizes="(max-width: 1023px) 100vw, 628px" alt="Gravity Gambit" width="1164" height="657" loading="lazy" data-peek-for="gravity-gambit-game" hidden><img class="frame__img" src="images/chess-hero-1.jpg" srcset="images/sm/chess-hero-1.jpg 640w, images/chess-hero-1.jpg 1540w" sizes="(max-width: 1023px) 100vw, 628px" alt="Chess Set" width="1540" height="660" loading="lazy" data-peek-for="chess-set" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap grid grid--top">
+    <div class="span-6">
+      <div class="section-head"><h2 id="about-h">About Timothy</h2><p>Third-year mechanical engineering student at Northeastern University, from Boston.</p></div>
+      <div class="about-copy">
+        <p>At school I'm in AerospaceNU and Rev, an entrepreneurship club. Outside class I hike, camp, travel and play spikeball and table tennis. Next I want to learn as much as I can in industry, then start a tech company.</p>
+      </div>
+      <ul class="rows rows--spec">
+        <li><span class="rows__name">Tools</span><span class="rows__value">SolidWorks, Fusion 360, FEA, AutoCAD</span></li>
+        <li><span class="rows__name">Shop</span><span class="rows__value">3D printing, CNC, laser cutting</span></li>
+        <li><span class="rows__name">Code</span><span class="rows__value">Python, Arduino, G-code</span></li>
+      </ul>
+    </div>
+    <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="images/me.jpg" srcset="images/sm/me.jpg 640w, images/me.jpg 960w" sizes="(max-width: 1023px) 100vw, 628px" alt="Timothy Lee standing on a rocky summit under a clear blue sky" width="960" height="1280" loading="lazy"></figure>
   </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot-in">
-  <p><strong>Timothy Lee</strong> &nbsp;Mechanical engineering, Northeastern University, Boston</p>
-  <p class="foot-links"><a href="mailto:lee.tim@northeastern.edu">lee.tim@northeastern.edu</a><a href="https://www.linkedin.com/in/timothy-lee-6a5a56290/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top ↑</a></p>
-</div></footer>
-<script src="site.js"></script>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Get in touch with Timothy</h2>
+        <p>Email reaches me at Northeastern. LinkedIn works too.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:lee.tim@northeastern.edu">Email Timothy<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Timothy Lee</a>
+          <p class="footer__lede">Mechanical engineering at Northeastern</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Experience</h3><ul><li><a href="notch.html">Notch</a></li><li><a href="sharkninja.html">SharkNinja</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#projects">Drones and robots</a></li><li><a href="#builds">Side projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="https://www.linkedin.com/in/timothy-lee-6a5a56290/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:lee.tim@northeastern.edu">Email</a></li><li><a href="https://www.linkedin.com/in/timothy-lee-6a5a56290/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Timothy Lee</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js?v=a29c183f"></script>
+<script type="module" src="assets/motion/motion.js?v=8900ec96"></script>
+<script type="module" src="assets/layout/layout.js?v=f0fb7821"></script>
+<script src="site.js?v=f38aec4b"></script>
 </body>
 </html>
