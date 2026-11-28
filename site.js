@@ -104,4 +104,44 @@ if(peek && 'IntersectionObserver' in window){
     peek.querySelectorAll('img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); } },{rootMargin:'800px 0px'});
   po.observe(peek);
 }
+
+// Projects ring: the section pins while you scroll through it, and the scroll turns the ring one card at a time.
+// Reduced motion or no script: the cards stay a plain grid.
+(function(){
+  var sec=document.querySelector('.ring-sec'); if(!sec) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ring=sec.querySelector('.ring'), stage=sec.querySelector('.ring-stage'), cards=[].slice.call(sec.querySelectorAll('.ring-card'));
+  var n=cards.length, countEl=sec.querySelector('[data-ring-i]'); if(!n) return;
+  sec.classList.add('ring-on');
+  function size(){
+    var h=stage.clientHeight, phone=innerWidth<640;
+    var cw=Math.min(phone?innerWidth*0.72:Math.min(440,innerWidth*0.3), (h-190)/0.75);
+    cw=Math.max(200,cw);
+    sec.style.setProperty('--cw',cw+'px'); sec.style.setProperty('--ch',(cw*0.75+190)+'px');
+  }
+  function span(){ return Math.max(1, sec.offsetHeight-innerHeight); }
+  function top(){ return sec.getBoundingClientRect().top+scrollY; }
+  // each card holds still for the middle half of its stretch of scroll, then turns to the next
+  function target(){
+    var p=Math.min(1,Math.max(0,(scrollY-top())/span()))*(n-1), f=Math.floor(p), t=p-f;
+    t=Math.min(1,Math.max(0,(t-0.25)/0.5)); t=t*t*(3-2*t);
+    return Math.min(n-1,f+t);
+  }
+  var cur=target(), front=-1, run=false;
+  function draw(){
+    var t=target(); cur+=(t-cur)*0.14; if(Math.abs(t-cur)<0.001) cur=t;
+    ring.style.setProperty('--a',(-cur*360/n)+'deg');
+    var fi=Math.round(cur);
+    cards.forEach(function(c,i){ var d=Math.abs(i-cur); c.style.opacity=d<0.5?1:Math.max(0.25,1-d*0.4); });
+    if(fi!==front){ front=fi; cards.forEach(function(c,i){ c.classList.toggle('is-front',i===fi); c.querySelector('a').tabIndex=0; });
+      if(countEl) countEl.textContent=fi+1; }
+    if(run) requestAnimationFrame(draw);
+  }
+  function go(i){ i=Math.max(0,Math.min(n-1,i)); scrollTo({top:top()+span()*i/(n-1)+1, behavior:'smooth'}); }
+  sec.querySelectorAll('[data-ring-step]').forEach(function(b){ b.addEventListener('click',function(){ go(front+(+b.dataset.ringStep)); }); });
+  cards.forEach(function(c,i){ c.querySelector('a').addEventListener('focus',function(){ if(i!==front) go(i); }); });
+  size(); addEventListener('resize',size);
+  new IntersectionObserver(function(es){ var on=es[0].isIntersecting; if(on&&!run){ run=true; requestAnimationFrame(draw); } else if(!on) run=false; }).observe(sec);
+  draw();
+})();
 })();

@@ -38,7 +38,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="site.css?v=549c4135">
+<link rel="stylesheet" href="site.css?v=3348a9ee">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -91,22 +91,19 @@
   </div>
 </section>
 
-<section class="section ground-inverse" id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="section-head section-head--split"><div><h2 id="projects-h">Drones and robots I've built</h2><p>Two aircraft, a sampling robot with a patent pending, and a soft gripper I cast in silicone.</p></div><a class="link" href="projects.html">All my projects</a></div>
-    <div class="grid grid--top">
-      <ul class="proj-rows span-6"><li><a class="proj-row" href="cas.html"><span class="proj-row__text"><span class="proj-row__head"><h3>CAS</h3><span class="proj-row__status">Ongoing</span></span><span class="proj-row__d">Contamination-aware sampling robot that takes water samples, then cleans and verifies its own sampling tool.</span></span><span class="proj-row__media"><img src="images/cas-cad.jpg" srcset="images/sm/cas-cad.jpg 320w, images/cas-cad.jpg 686w" sizes="(max-width: 639px) 96px, 160px" alt="" width="686" height="791" loading="lazy"></span></a></li><li><a class="proj-row" href="vtol.html"><span class="proj-row__text"><span class="proj-row__head"><h3>VTOL</h3></span><span class="proj-row__d">Quadcopter VTOL UAV with an FEA-validated wing structure.</span></span><span class="proj-row__media"><img src="images/vtol-hero.jpg" srcset="images/sm/vtol-hero.jpg 320w, images/vtol-hero.jpg 1641w" sizes="(max-width: 639px) 96px, 160px" alt="" width="1641" height="922" loading="lazy"></span></a></li><li><a class="proj-row" href="hexacopter.html"><span class="proj-row__text"><span class="proj-row__head"><h3>Hexacopter</h3></span><span class="proj-row__d">Drone frame for a 20 lb payload, plus a modular tool-changing system.</span></span><span class="proj-row__media"><img src="images/hexa-hero.jpg" srcset="images/sm/hexa-hero.jpg 320w, images/hexa-hero.jpg 867w" sizes="(max-width: 639px) 96px, 160px" alt="" width="867" height="652" loading="lazy"></span></a></li></ul>
-      <a class="tile span-6 start-7" href="pneumatic-gripper.html"><div class="tile__media"><img src="images/gripper-final-1.jpg" srcset="images/sm/gripper-final-1.jpg 480w, images/gripper-final-1.jpg 805w" sizes="(max-width: 1023px) 100vw, 628px" alt="" width="805" height="577" loading="lazy"></div><div class="tile__head"><h3>Pneumatic Gripper</h3><span class="tile__price">$1,500 PEAK grant</span></div><p>Soft robotic gripper for a drone, cast in 30A silicone from molds I designed.</p></a>
+<section class="ring-sec ground-inverse" id="projects" aria-labelledby="projects-h" style="--n: 8">
+  <div class="ring-pin">
+    <div class="wrap section-head section-head--split ring-head">
+      <div><h2 id="projects-h">My projects</h2><p>Eight builds, from a patent-pending sampling robot to a chess set. Scroll to turn the ring.</p></div>
+      <p class="ring-count" aria-live="polite"><span data-ring-i>1</span> of 8</p>
     </div>
-  </div>
-</section>
-
-<section class="section" id="builds" aria-labelledby="builds-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="builds-h">Client work and side projects</h2><p>A powder board I built for a physical therapy client, and three builds from class and home.</p></div>
-    <div class="grid grid--top" data-peek>
-      <ul class="rows span-6"><li data-peek-to="assistive-powder-board"><a class="rows__name" href="assistive-powder-board.html">Assistive Powder Board</a><p>Low-cost physical therapy board for children in wheelchairs.</p><span class="rows__value">Client project</span></li><li data-peek-to="whistle-controlled-decorations"><a class="rows__name" href="whistle-controlled-decorations.html">Whistle Controlled Decorations</a><p>Arduino circuit that switches my lights when I whistle.</p><span class="rows__value">Arduino</span></li><li data-peek-to="gravity-gambit-game"><a class="rows__name" href="gravity-gambit-game.html">Gravity Gambit</a><p>Two-player plinko and target game that scores itself.</p><span class="rows__value">Team build</span></li><li data-peek-to="chess-set"><a class="rows__name" href="chess-set.html">Chess Set</a><p>SolidWorks chess set modeled on famous buildings.</p><span class="rows__value">SolidWorks</span></li></ul>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="images/powder-hero.jpg" alt="Assistive Powder Board" width="589" height="331" loading="lazy" data-peek-for="assistive-powder-board"><img class="frame__img" src="images/whistle-hero.jpg" srcset="images/sm/whistle-hero.jpg 640w, images/whistle-hero.jpg 860w" sizes="(max-width: 1023px) 100vw, 628px" alt="Whistle Controlled Decorations" width="860" height="483" loading="lazy" data-peek-for="whistle-controlled-decorations" hidden><img class="frame__img" src="images/gambit-hero.jpg" srcset="images/sm/gambit-hero.jpg 640w, images/gambit-hero.jpg 1164w" sizes="(max-width: 1023px) 100vw, 628px" alt="Gravity Gambit" width="1164" height="657" loading="lazy" data-peek-for="gravity-gambit-game" hidden><img class="frame__img" src="images/chess-hero-1.jpg" srcset="images/sm/chess-hero-1.jpg 640w, images/chess-hero-1.jpg 1540w" sizes="(max-width: 1023px) 100vw, 628px" alt="Chess Set" width="1540" height="660" loading="lazy" data-peek-for="chess-set" hidden></div>
+    <div class="ring-stage">
+      <ol class="ring"><li class="ring-card" style="--i: 0"><a href="cas.html"><span class="ring-card__media"><img src="images/cas-cad.jpg" alt="" width="686" height="791" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>CAS</h3><span class="ring-card__status">Ongoing</span></span><span class="ring-card__d">Contamination-aware sampling robot that takes water samples, then cleans and verifies its own sampling tool.</span><span class="ring-card__tags">Robotics · Fluid systems · Patent pending</span></span></a></li><li class="ring-card" style="--i: 1"><a href="vtol.html"><span class="ring-card__media"><img src="images/vtol-hero.jpg" srcset="images/sm/vtol-hero.jpg 640w, images/vtol-hero.jpg 1641w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="1641" height="922" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>VTOL</h3></span><span class="ring-card__d">Quadcopter VTOL UAV with an FEA-validated wing structure.</span><span class="ring-card__tags">Aircraft · FEA · SolidWorks</span></span></a></li><li class="ring-card" style="--i: 2"><a href="hexacopter.html"><span class="ring-card__media"><img src="images/hexa-hero.jpg" srcset="images/sm/hexa-hero.jpg 640w, images/hexa-hero.jpg 867w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="867" height="652" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Hexacopter</h3></span><span class="ring-card__d">Drone frame for a 20 lb payload, plus a modular tool-changing system.</span><span class="ring-card__tags">Drones · Mechanisms · Vibration</span></span></a></li><li class="ring-card" style="--i: 3"><a href="pneumatic-gripper.html"><span class="ring-card__media"><img src="images/gripper-final-1.jpg" srcset="images/sm/gripper-final-1.jpg 640w, images/gripper-final-1.jpg 805w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="805" height="577" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Pneumatic Gripper</h3></span><span class="ring-card__d">Soft robotic gripper for a drone, funded by a $1,500 PEAK grant.</span><span class="ring-card__tags">Soft robotics · Molding · Research</span></span></a></li><li class="ring-card" style="--i: 4"><a href="assistive-powder-board.html"><span class="ring-card__media"><img src="images/powder-hero.jpg" alt="" width="589" height="331" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Assistive Powder Board</h3></span><span class="ring-card__d">Low-cost powder board that motivates children in wheelchairs to do physical therapy.</span><span class="ring-card__tags">Client work · Woodworking · Sensors</span></span></a></li><li class="ring-card" style="--i: 5"><a href="whistle-controlled-decorations.html"><span class="ring-card__media"><img src="images/whistle-hero.jpg" srcset="images/sm/whistle-hero.jpg 640w, images/whistle-hero.jpg 860w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="860" height="483" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Whistle Controlled Decorations</h3></span><span class="ring-card__d">Arduino circuit that switches a light strip when I whistle.</span><span class="ring-card__tags">Arduino · IR · Circuits</span></span></a></li><li class="ring-card" style="--i: 6"><a href="gravity-gambit-game.html"><span class="ring-card__media"><img src="images/gambit-hero.jpg" srcset="images/sm/gambit-hero.jpg 640w, images/gambit-hero.jpg 1164w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="1164" height="657" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Gravity Gambit</h3></span><span class="ring-card__d">Two-player plinko and target game with automatic scoring.</span><span class="ring-card__tags">Laser cutting · AutoCAD · Teamwork</span></span></a></li><li class="ring-card" style="--i: 7"><a href="chess-set.html"><span class="ring-card__media"><img src="images/chess-hero-1.jpg" srcset="images/sm/chess-hero-1.jpg 640w, images/chess-hero-1.jpg 1540w" sizes="(max-width: 639px) 72vw, 440px" alt="" width="1540" height="660" loading="lazy"></span><span class="ring-card__body"><span class="ring-card__head"><h3>Chess Set</h3></span><span class="ring-card__d">SolidWorks chess set themed on famous buildings.</span><span class="ring-card__tags">SolidWorks · Surfacing</span></span></a></li></ol>
+    </div>
+    <div class="wrap ring-nav">
+      <button class="btn btn--secondary" type="button" data-ring-step="-1" aria-label="Previous project">&larr;</button>
+      <button class="btn btn--secondary" type="button" data-ring-step="1" aria-label="Next project">&rarr;</button>
+      <a class="link" href="projects.html">All my projects on one page</a>
     </div>
   </div>
 </section>
@@ -143,7 +140,7 @@
           <p class="footer__lede">Mechanical engineering at Northeastern</p>
         </div>
         <div class="span-2 footer__col"><h3>Experience</h3><ul><li><a href="notch.html">Notch</a></li><li><a href="sharkninja.html">SharkNinja</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#projects">Drones and robots</a></li><li><a href="#builds">Side projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#projects">My projects</a></li><li><a href="projects.html">All on one page</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:lee.tim@northeastern.edu">lee.tim@northeastern.edu</a></li><li><a href="https://www.linkedin.com/in/timothy-lee-6a5a56290/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
       </div>
@@ -157,6 +154,6 @@
 <script type="module" src="assets/system.js?v=a29c183f"></script>
 <script type="module" src="assets/motion/motion.js?v=8900ec96"></script>
 <script type="module" src="assets/layout/layout.js?v=f0fb7821"></script>
-<script src="site.js?v=f38aec4b"></script>
+<script src="site.js?v=e02df9fc"></script>
 </body>
 </html>

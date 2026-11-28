@@ -1,6 +1,7 @@
 import html, re, hashlib, os
 
 # Pages are built on the taste-skill kit in assets/ (system.css, motion, layout); site.css holds the page CSS.
+# Projects: a scroll-driven ring of all eight (the client asked for it; the kit itself never deals a carousel).
 # Deal (taste-skill 2.5.1): kind service · hero film (photograph, no play control: no film of the hero subject) ·
 # nav-mega · footer-columns · close-type · rhythm dark-band · buttons tonal · mark stack ·
 # palette flour-terracotta turned dark at the client's ask · type schibsted · moment picture-develops on the About portrait.
@@ -181,7 +182,7 @@ def footer_html(home):
           <p class="footer__lede">Mechanical engineering at Northeastern</p>
         </div>
         <div class="span-2 footer__col"><h3>Experience</h3><ul><li><a href="notch.html">Notch</a></li><li><a href="sharkninja.html">SharkNinja</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="{p}#projects">Drones and robots</a></li><li><a href="{p}#builds">Side projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="{p}#projects">My projects</a></li><li><a href="projects.html">All on one page</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="{p}#about">About me</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="{MAILTO}">{EMAIL}</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
       </div>
@@ -585,6 +586,14 @@ FEATURE = PROJECTS[3]   # the soft gripper: a real photograph, shown large
 feature = (f'<a class="tile span-6 start-7" href="{FEATURE[0]}.html"><div class="tile__media">{img(card_img(FEATURE[0],FEATURE[4]), "", "", "(max-width: 1023px) 100vw, 628px")}</div>'
            f'<div class="tile__head"><h3>{esc(FEATURE[1])}</h3><span class="tile__price">$1,500 PEAK grant</span></div><p>Soft robotic gripper for a drone, cast in 30A silicone from molds I designed.</p></a>')
 proj_rows = "".join(proj_row(*p) for p in PROJECTS[:3])
+def ring_card(i, p):
+    sl,t,d,tg,th = p
+    status = '<span class="ring-card__status">Ongoing</span>' if sl in ONGOING else ""
+    return (f'<li class="ring-card" style="--i: {i}"><a href="{sl}.html">'
+            f'<span class="ring-card__media">{img(card_img(sl,th), "", "", "(max-width: 639px) 72vw, 440px", small=640)}</span>'
+            f'<span class="ring-card__body"><span class="ring-card__head"><h3>{esc(t)}</h3>{status}</span>'
+            f'<span class="ring-card__d">{esc(d)}</span><span class="ring-card__tags">{esc(" · ".join(tg))}</span></span></a></li>')
+ring_cards = "".join(ring_card(i,p) for i,p in enumerate(PROJECTS))
 
 home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text hero__in">
@@ -611,22 +620,19 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
   </div>
 </section>
 
-<section class="section ground-inverse" id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="section-head section-head--split"><div><h2 id="projects-h">Drones and robots I've built</h2><p>Two aircraft, a sampling robot with a patent pending, and a soft gripper I cast in silicone.</p></div><a class="link" href="projects.html">All my projects</a></div>
-    <div class="grid grid--top">
-      <ul class="proj-rows span-6">{proj_rows}</ul>
-      {feature}
+<section class="ring-sec ground-inverse" id="projects" aria-labelledby="projects-h" style="--n: {len(PROJECTS)}">
+  <div class="ring-pin">
+    <div class="wrap section-head section-head--split ring-head">
+      <div><h2 id="projects-h">My projects</h2><p>Eight builds, from a patent-pending sampling robot to a chess set. Scroll to turn the ring.</p></div>
+      <p class="ring-count" aria-live="polite"><span data-ring-i>1</span> of {len(PROJECTS)}</p>
     </div>
-  </div>
-</section>
-
-<section class="section" id="builds" aria-labelledby="builds-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="builds-h">Client work and side projects</h2><p>A powder board I built for a physical therapy client, and three builds from class and home.</p></div>
-    <div class="grid grid--top" data-peek>
-      <ul class="rows span-6">{rows}</ul>
-      <div class="frame frame--photo frame--fill span-6 start-7">{peek_imgs}</div>
+    <div class="ring-stage">
+      <ol class="ring">{ring_cards}</ol>
+    </div>
+    <div class="wrap ring-nav">
+      <button class="btn btn--secondary" type="button" data-ring-step="-1" aria-label="Previous project">&larr;</button>
+      <button class="btn btn--secondary" type="button" data-ring-step="1" aria-label="Next project">&rarr;</button>
+      <a class="link" href="projects.html">All my projects on one page</a>
     </div>
   </div>
 </section>
