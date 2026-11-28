@@ -42,29 +42,12 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelectorAll('.loop video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.controls=true; });
 }
 
-// Card and hero thumbnails fall back to the patterned panel behind them.
+// Card thumbnails fall back to the plain panel behind them.
 document.querySelectorAll('img[data-thumb]').forEach(function(img){
   function gone(){ img.remove(); }
   img.addEventListener('error',gone);
   if(img.complete && img.naturalWidth===0) gone();
 });
-
-// Header border once the page scrolls; reading progress bar on case-study pages.
-var top=document.querySelector('.top');
-var bar=null;
-if(document.querySelector('.project')){
-  bar=document.createElement('div'); bar.className='progress'; bar.setAttribute('aria-hidden','true');
-  document.body.appendChild(bar);
-}
-var ticking=false;
-function onScroll(){
-  ticking=false;
-  var y=window.scrollY;
-  if(top) top.classList.toggle('scrolled',y>8);
-  if(bar){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'; }
-}
-addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
-onScroll();
 
 // Highlight the current section in the table of contents.
 var tocLinks=[].slice.call(document.querySelectorAll('.toc a'));
@@ -77,24 +60,6 @@ if(tocLinks.length && 'IntersectionObserver' in window){
   }
   addEventListener('scroll',function(){ requestAnimationFrame(setActive); },{passive:true});
   setActive();
-}
-
-// Fade content in as it scrolls into view. The class is removed afterwards so hover effects keep working.
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce && 'IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var el=e.target; io.unobserve(el);
-      el.classList.add('in');
-      setTimeout(function(){ el.classList.remove('reveal','in'); },900);
-    });
-  },{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.card,.xp,.stat,.pager a,.prose>figure,.prose>.gallery,.cover,.about-body,.hero-text').forEach(function(el,i){
-    el.classList.add('reveal');
-    el.style.transitionDelay=(el.matches('.card,.stat')?(i%3)*70:0)+'ms';
-    io.observe(el);
-  });
 }
 
 // Lightbox for figures on case-study pages.

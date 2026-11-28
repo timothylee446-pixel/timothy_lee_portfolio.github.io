@@ -5,15 +5,16 @@ EMAIL = "lee.tim@northeastern.edu"
 # Umami Cloud analytics (dashboard at cloud.umami.is). data-domains keeps local previews from being counted.
 ANALYTICS = '<script defer src="https://cloud.umami.is/script.js" data-website-id="2ed9bc1a-4ee3-46d4-aca5-d03093c6ba17" data-domains="timothylee446-pixel.github.io"></script>'
 LINKEDIN = "https://www.linkedin.com/in/timothy-lee-6a5a56290/"
-CONTACT = (f'<span class="contact">'
-  f'<a href="mailto:{EMAIL}" title="{EMAIL}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="c-label">Email</span></a>'
-  f'<a href="{LINKEDIN}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.75v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6 1.4 0 2.1.9 2.1 2.6V16"/></svg><span class="c-label">LinkedIn</span></a>'
-  f'</span>')
+CONTACT = (f'<span class="sep opt" aria-hidden="true"></span>'
+  f'<a class="opt" href="mailto:{EMAIL}" title="{EMAIL}">Email</a>'
+  f'<a class="opt" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>')
 NAV = [("index.html#work","Work","work"),("projects.html","Projects","projects"),("index.html#about","About","about")]
 
 # (slug, title, summary, tags, thumbnail)
 # Projects still in progress get an "Ongoing" marker on their card and page.
 ONGOING = {"cas"}
+# Card images that differ from the page's cover image (real build photos read better than renders in the grid).
+CARD_IMG = {"pneumatic-gripper":"gripper-final-1.jpg"}
 
 PROJECTS = [
  ("cas","CAS","Contamination-aware sampling robot that takes water samples, then cleans and verifies its own sampling tool.",["Robotics","Fluid systems","Patent pending"],"cas-cad.jpg"),
@@ -32,9 +33,9 @@ EXPERIENCE = [
  ("sharkninja","SharkNinja","Mechanical engineering co-op","A patented airflow component headed for 500,000 units, Tesla-valve nozzle research, and test development.",["DFM","Fluids","Testing","Patent"],"sharkninja-logo.jpg"),
 ]
 
-FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap"
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5A1F'/%3E"
-           "%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23111417'%3ETL%3C/text%3E%3C/svg%3E")
+FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2316181B'/%3E"
+           "%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='600' text-anchor='middle' fill='%23FFFFFF'%3ETL%3C/text%3E%3C/svg%3E")
 
 PENDING = ' data-pending="Awaiting confidentiality approval"'
 
@@ -94,8 +95,10 @@ def page(fname, title, desc, body, current):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | {SITE}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFBF9">
+<meta property="og:title" content="{esc(title)} | {SITE}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,17 +110,15 @@ def page(fname, title, desc, body, current):
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">TL</span><span class="brand-name">{SITE}</span></a>
-  <div class="top-right"><nav aria-label="Main">{nav}</nav>{CONTACT}</div>
+  <a class="brand" href="index.html">{SITE}</a>
+  <nav aria-label="Main">{nav}{CONTACT}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap foot-in">
-  <div class="foot-meta">
-    <p><strong>{SITE}</strong><br>Mechanical engineering, Northeastern University<br>Boston, MA</p>
-    <a class="totop" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </div>
+  <p><strong>{SITE}</strong> &nbsp;Mechanical engineering, Northeastern University, Boston</p>
+  <p class="foot-links"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top ↑</a></p>
 </div></footer>
 <script src="site.js"></script>
 </body>
@@ -125,14 +126,16 @@ def page(fname, title, desc, body, current):
 """
     open(fname,"w",encoding="utf-8",newline="\n").write(doc)
 
-def tags_html(tags): return '<span class="tags">'+"".join(f"<span>{esc(t)}</span>" for t in tags)+"</span>"
+def tags_html(tags): return '<span class="tags">'+esc(" · ".join(tags))+"</span>"
 
-ONGOING_BADGE = '<span class="badge"><span class="pulse" aria-hidden="true"></span>Ongoing</span>'
+ONGOING_BADGE = '<span class="status">Ongoing</span>'
 
 def card(slug,title,summary,tags,thumb,num):
+    thumb = CARD_IMG.get(slug, thumb)
     return f"""<a class="card" href="{slug}.html">
-  <span class="card-media"><img src="images/{thumb}" alt="" loading="lazy" data-thumb>{ONGOING_BADGE if slug in ONGOING else ""}</span>
-  <span class="card-body"><span class="card-num">{num:02d}</span><span class="card-t">{esc(title)}</span><span class="card-d">{esc(summary)}</span>{tags_html(tags)}</span>
+  <span class="card-media"><img src="images/{thumb}" alt="" loading="lazy" data-thumb></span>
+  <span class="card-t"><span>{esc(title)}</span>{ONGOING_BADGE if slug in ONGOING else ""}</span>
+  <span class="card-d">{esc(summary)}</span>{tags_html(tags)}
 </a>"""
 
 def project_cards(): return '<div class="cards">'+"".join(card(s,t,d,tg,th,i+1) for i,(s,t,d,tg,th) in enumerate(PROJECTS))+"</div>"
@@ -141,8 +144,10 @@ def xp_cards():
     out=[]
     for i,(slug,co,role,summ,tags,thumb) in enumerate(EXPERIENCE):
         out.append(f"""<a class="xp" href="{slug}.html">
-  <span class="xp-media{' logo' if '-logo' in thumb else ''}"><img src="images/{thumb}" alt="" loading="lazy" data-thumb><span class="xp-mono" aria-hidden="true">{esc(co[0])}</span></span>
-  <span class="xp-body"><span class="card-num">{role}</span><span class="xp-t">{esc(co)}</span><span class="card-d">{esc(summ)}</span>{tags_html(tags)}<span class="more">Read the case study <span aria-hidden="true">→</span></span></span>
+  <span class="xp-logo"><img src="images/{thumb}" alt="{esc(co)} logo" loading="lazy"></span>
+  <span class="xp-head"><span class="xp-t">{esc(co)}</span><span class="xp-role">{esc(role)}</span></span>
+  <span class="xp-text"><span class="xp-d">{esc(summ)}</span>{tags_html(tags)}</span>
+  <span class="xp-go">Case study <span aria-hidden="true">→</span></span>
 </a>""")
     return '<div class="xps">'+"".join(out)+"</div>"
 
@@ -363,7 +368,7 @@ for i,(slug,title,summ,tags,thumb) in enumerate(PROJECTS):
     t,s,meta,blocks = P[slug]
     prev = PROJECTS[i-1][:2] if i>0 else None
     nxt = PROJECTS[i+1][:2] if i<len(PROJECTS)-1 else None
-    project_page(slug,t,s,meta,blocks,f"<span>Project {i+1:02d}</span><span>/ {len(PROJECTS):02d}</span>"+(ONGOING_BADGE if slug in ONGOING else ""),
+    project_page(slug,t,s,meta,blocks,esc(" · ".join(tags))+(ONGOING_BADGE if slug in ONGOING else ""),
                  ("projects.html","All projects"),"projects",thumb,prev,nxt)
 
 # ---- Notch
@@ -404,7 +409,7 @@ notch_blocks=[
  ("p","To ventilate the toxic fumes, I printed custom brackets that hold an exhaust fan in place and connected it to foil ducting that carries the fumes out through the window. To protect the board from the spray, I made another custom bracket that mounts the board and solenoid driver outside the enclosure."),
  ("fig","notch-fume-3.jpg","The complete enclosure"),
 ]
-project_page("notch","Notch",EXPERIENCE[0][3],notch_meta,notch_blocks,"<span>Experience 01</span><span>/ 02</span>",
+project_page("notch","Notch",EXPERIENCE[0][3],notch_meta,notch_blocks,"Co-op · Mechanical engineering",
              ("index.html#work","All work"),"work",None,None,("sharkninja","SharkNinja"),pending=True)
 
 # ---- SharkNinja
@@ -442,44 +447,39 @@ sn_blocks=[
  ("fig","sn-pressure-2.jpg",""),("fig","sn-pressure-3.jpg",""),
 ]
 project_page("sharkninja","SharkNinja co-op","Corded vacuum design and testing: a patented airflow component, nozzle research, and test development.",sn_meta,sn_blocks,
-             "<span>Experience 02</span><span>/ 02</span>",("index.html#work","All work"),"work",None,("notch","Notch"),("vtol","Projects: VTOL"))
+             "Co-op · Mechanical engineering",("index.html#work","All work"),"work",None,("notch","Notch"),("vtol","Projects: VTOL"))
 
 # ---- projects index
 page("projects.html","Projects","Mechanical, robotics, and electronics projects by Timothy Lee.",
  f"""<section class="list-page wrap">
-<p class="kicker"><span>Index</span><span>/ {len(PROJECTS):02d} projects</span></p>
 <h1>Projects</h1>
 <p class="lede">Drones, soft robots, assistive devices, and a few things built for fun. Every one of them went through CAD, a prototype, and more than one redesign.</p>
 {project_cards()}
 </section>""","projects")
 
 # ---- home
-FIGS = [("vtol-hero.jpg","Fig. 01","VTOL airframe"),("hexa-hero.jpg","Fig. 02","Hexacopter frame"),("gripper-hero.jpg","Fig. 03","Soft gripper")]
-figs = "".join(f'<figure class="hf hf{i+1}"><img src="images/{f}" alt="{esc(c)}" data-thumb><figcaption><span>{n}</span>{esc(c)}</figcaption></figure>' for i,(f,n,c) in enumerate(FIGS))
-STATS = [("500k","projected initial units of my patent-pending SharkNinja airflow component"),
-         ("2","patents pending: one at SharkNinja and one for CAS, a contamination-aware sampling venture"),
-         ("$1,500","Northeastern PEAK research grant for a soft robotic gripper")]
-stats = "".join(f'<div class="stat"><dt>{esc(v)}</dt><dd>{esc(d)}</dd></div>' for v,d in STATS)
-home = f"""<section class="hero"><div class="wrap hero-in">
-  <div class="hero-text">
-    <p class="kicker"><span>Mechanical engineering</span><span>Northeastern University</span></p>
-    <h1>Timothy<br>Lee<span class="dot" aria-hidden="true">.</span></h1>
-    <p class="hero-sub">Drones, soft robotics, vacuums, and the machines that make them. Design to fabrication.</p>
-    <p class="cta"><a class="btn" href="#work">See my work <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#about">About me</a></p>
-  </div>
-  <div class="hero-art">{figs}</div>
-</div></section>
-<section class="stats-band"><dl class="wrap stats">{stats}</dl></section>
+# Real build photos under the intro, each linking to its project.
+SHOTS = [("hexa-assembly-1.jpg","hexacopter","Hexacopter frame assembled with motors and flight hardware"),
+         ("gripper-final-1.jpg","pneumatic-gripper","Cast silicone soft gripper wired to its pump"),
+         ("powder-wiring.jpg","assistive-powder-board","Infrared sensors being wired into the powder board")]
+shots = "".join(f'<a class="shot" href="{s}.html"><img src="images/{f}" alt="{esc(a)}"></a>' for f,s,a in SHOTS)
+home = f"""<section class="wrap intro">
+  <h1>Timothy Lee</h1>
+  <p class="intro-sub">Mechanical engineering student at Northeastern University. I design and build drones, soft robots, and consumer products, from first CAD model to tested hardware.</p>
+  <ul class="intro-facts"><li>Co-ops at SharkNinja and Notch</li><li>2 patents pending</li><li>$1,500 PEAK research grant</li></ul>
+  <p class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="mailto:{EMAIL}">Email me</a></p>
+</section>
+<div class="wrap shots">{shots}</div>
 <section class="section wrap" id="work">
-  <div class="sec-head"><p class="kicker"><span>01</span><span>Experience</span></p><h2>Work</h2></div>
+  <div class="sec-head"><h2>Experience</h2></div>
   {xp_cards()}
 </section>
 <section class="section wrap" id="projects">
-  <div class="sec-head"><p class="kicker"><span>02</span><span>Selected projects</span></p><h2>Projects</h2><a class="sec-link" href="projects.html">Project index <span aria-hidden="true">→</span></a></div>
+  <div class="sec-head"><h2>Projects</h2><a class="sec-link" href="projects.html">All projects →</a></div>
   {project_cards()}
 </section>
 <section class="section wrap about" id="about">
-  <div class="sec-head"><p class="kicker"><span>03</span><span>About</span></p><h2>Hi, I'm Timothy.</h2></div>
+  <div class="sec-head"><h2>About</h2></div>
   <div class="about-grid">
   <figure class="portrait"><img src="images/me.jpg" alt="Timothy Lee" data-name="me.jpg"></figure>
   <div class="about-body">
@@ -488,9 +488,9 @@ home = f"""<section class="hero"><div class="wrap hero-in">
     <p>My first co-op was at SharkNinja, working on corded vacuums. My proudest achievement there was inventing a patented component that greatly improved the performance of a headlining Shark product.</p>
     <p>Next I want to learn as much as I can in industry, then take those skills out on my own and start a tech company.</p>
     <dl class="facts">
-      <div><dt>Clubs</dt><dd>{tags_html(["NURobotics","Rev"])}</dd></div>
-      <div><dt>Toolbox</dt><dd>{tags_html(["SolidWorks","Fusion 360","FEA","AutoCAD","3D printing","CNC","Laser cutting","Arduino","Python"])}</dd></div>
-      <div><dt>Off the clock</dt><dd>{tags_html(["Hiking","Camping","Travel","Spikeball","Table tennis"])}</dd></div>
+      <div><dt>Clubs</dt><dd>NURobotics, Rev</dd></div>
+      <div><dt>Tools</dt><dd>SolidWorks, Fusion 360, FEA, AutoCAD, 3D printing, CNC, laser cutting, Arduino, Python</dd></div>
+      <div><dt>Outside work</dt><dd>Hiking, camping, travel, spikeball, table tennis</dd></div>
     </dl>
   </div>
   </div>
