@@ -2,6 +2,13 @@
    the logo tiles, the About photograph, and the long-form case-study pages. */
 
 /* ---------- home ---------- */
+/* sections grow with their content on short or unusual windows instead of clipping it */
+main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+footer.closing { height: auto; min-height: 0; }
+footer.closing .closing__cta { padding-bottom: var(--s-8); }
+a.inline { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+a.inline:hover { text-decoration-color: currentColor; }
+
 /* the hero's box keeps the page's one primary look (the accent), so the page has one button pair */
 .hero__over > :first-child { --action: var(--p-action); --action-ink: var(--p-action-ink); }
 
@@ -163,3 +170,4 @@
 .lb-prev { left: 16px; top: 50%; translate: 0 -50%; }
 .lb-next { right: 16px; top: 50%; translate: 0 -50%; }
 @media (max-width: 639px) { .lb-prev, .lb-next { top: auto; bottom: 16px; translate: none; } }
+.footer__col a { overflow-wrap: anywhere; }

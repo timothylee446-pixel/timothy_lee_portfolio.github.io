@@ -3,14 +3,14 @@ import html, re, hashlib, os
 # Pages are built on the taste-skill kit in assets/ (system.css, motion, layout); site.css holds the page CSS.
 # Deal (taste-skill 2.5.1): kind service · hero film (photograph, no play control: no film of the hero subject) ·
 # nav-mega · footer-columns · close-type · rhythm dark-band · buttons tonal · mark stack ·
-# palette flour-terracotta · type schibsted · moment picture-develops on the About portrait.
+# palette flour-terracotta turned dark at the client's ask · type schibsted · moment picture-develops on the About portrait.
 
 SITE = "Timothy Lee"
 EMAIL = "lee.tim@northeastern.edu"
 # Umami Cloud analytics (dashboard at cloud.umami.is). data-domains keeps local previews from being counted.
 ANALYTICS = '<script defer src="https://cloud.umami.is/script.js" data-website-id="2ed9bc1a-4ee3-46d4-aca5-d03093c6ba17" data-domains="timothylee446-pixel.github.io"></script>'
 LINKEDIN = "https://www.linkedin.com/in/timothy-lee-6a5a56290/"
-MAIN_ACTION = "Email Timothy"
+MAIN_ACTION = "Email"
 MAILTO = f"mailto:{EMAIL}"
 
 # Projects still in progress show "Ongoing" beside their title on cards and in their page's facts.
@@ -48,10 +48,11 @@ def ver(path):
 
 FONTS = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"
 ROOT = """:root {
-  --p-bg: #f6f1e7; --p-surface: #ebe3d4; --p-ink: #2b241e; --p-muted: #6a5f54;
-  --p-accent: #a3472b; --p-accent-ink: #ffffff; --p-action: #a3472b; --p-action-ink: #ffffff;
-  --p-inv-bg: #2b241e; --p-inv-surface: #37302a; --p-inv-ink: #f6f1e7; --p-inv-muted: #a29c94;
-  --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
+  --p-bg: #1b1815; --p-surface: #26221e; --p-ink: #f2ece2; --p-muted: #b0a698;
+  --p-accent: #d26a41; --p-accent-ink: #1b1815; --p-action: #b4532f; --p-action-ink: #ffffff;
+  --p-inv-bg: #26221e; --p-inv-surface: #312c27; --p-inv-ink: #f2ece2; --p-inv-muted: #b0a698;
+  --p-inv-accent: #f2ece2; --p-inv-accent-ink: #1b1815; --p-inv-action: #f2ece2; --p-inv-action-ink: #1b1815;
+  color-scheme: dark;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --display-weight: 400;
@@ -153,20 +154,7 @@ def nav_html(home, current):
     <a class="nav__logo" href="{p or '#top'}"><span class="mark" data-mark="stack" aria-hidden="true"></span>{SITE}</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="{p}#experience"{cur('work')}>Experience</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="{p}#projects"{cur('projects')}>Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            {col("Drones and robots", BIG)}
-            {col("Client work and side projects", SMALL)}
-            <a class="menu-card span-3 start-10" href="pneumatic-gripper.html">
-              <div class="panel">{img("gripper-final-2.jpg","Gear-driven hub of the soft gripper in CAD","frame__img","300px",small=320)}</div>
-              <span class="t-card">Pneumatic Gripper</span>
-              <span class="t-small muted">Funded by a $1,500 PEAK grant</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="{p}#projects"{cur('projects')}>Projects</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}#about">About</a></div>
     </nav>
     <div class="nav__actions">
@@ -182,10 +170,9 @@ def footer_html(home):
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Get in touch with Timothy</h2>
-        <p>Email reaches me at Northeastern. LinkedIn works too.</p>
+        <h2 id="close-h">Get in touch</h2>
+        <p>The fastest way to reach me is <a class="inline" href="{MAILTO}">{EMAIL}</a>. I'm also on <a class="inline" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="{MAILTO}">{MAIN_ACTION}{ARROW}</a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -195,8 +182,8 @@ def footer_html(home):
         </div>
         <div class="span-2 footer__col"><h3>Experience</h3><ul><li><a href="notch.html">Notch</a></li><li><a href="sharkninja.html">SharkNinja</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="{p}#projects">Drones and robots</a></li><li><a href="{p}#builds">Side projects</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="{p}#about">About me</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="{MAILTO}">Email</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="{p}#about">About me</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="{MAILTO}">{EMAIL}</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 {SITE}</span>
@@ -226,7 +213,7 @@ def page(fname, title, desc, body, current, home=False, moment=False):
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#1b1815">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,7 +469,7 @@ for i,(slug,title,summ,tags,thumb) in enumerate(PROJECTS):
     prev = PROJECTS[i-1][:2] if i>0 else None
     nxt = PROJECTS[i+1][:2] if i<len(PROJECTS)-1 else None
     project_page(slug,t,s,meta,blocks,esc(" · ".join(tags))+(ONGOING_BADGE if slug in ONGOING else ""),
-                 ("projects.html","All projects"),"projects",thumb,prev,nxt)
+                 ("projects.html","All my projects"),"projects",thumb,prev,nxt)
 
 # ---- Notch
 notch_meta=[("Role","Mechanical engineering co-op"),("Tools","SolidWorks, Fusion 360, CNC machining, G-code, 3D printing"),("Focus","Radomes, automated painting, fume enclosure")]
@@ -523,7 +510,7 @@ notch_blocks=[
  ("fig","notch-fume-3.jpg","The complete enclosure"),
 ]
 project_page("notch","Notch",EXPERIENCE[0][3],notch_meta,notch_blocks,"Co-op · Mechanical engineering",
-             ("index.html#work","All work"),"work",None,None,("sharkninja","SharkNinja"),pending=True)
+             ("index.html#work","My work experience"),"work",None,None,("sharkninja","SharkNinja"),pending=True)
 
 # ---- SharkNinja
 sn_meta=[("Role","Mechanical engineering co-op"),("Focus","Corded vacuums"),("Note","Unreleased product details are under NDA")]
@@ -560,13 +547,13 @@ sn_blocks=[
  ("fig","sn-pressure-2.jpg",""),("fig","sn-pressure-3.jpg",""),
 ]
 project_page("sharkninja","SharkNinja co-op","Corded vacuum design and testing: a patented airflow component, nozzle research, and test development.",sn_meta,sn_blocks,
-             "Co-op · Mechanical engineering",("index.html#work","All work"),"work",None,("notch","Notch"),("vtol","Projects: VTOL"))
+             "Co-op · Mechanical engineering",("index.html#work","My work experience"),"work",None,("notch","Notch"),("vtol","Projects: VTOL"))
 
 
 # ---- shared pieces for the home and project index
 def xp_row(slug,co,role,summ,tags,logo):
     return (f'<li><a class="rows__name" href="{slug}.html">{esc(co)}</a>{img(logo, co+" logo", "xp-logo rows__value", "96px", small=192)}'
-            f'<span class="xp-role">{esc(role)}</span><p>{esc(summ)}</p><a class="link" href="{slug}.html">Read the {esc(co)} case study</a></li>')
+            f'<span class="xp-role">{esc(role)}</span><p>{esc(summ)}</p><a class="link" href="{slug}.html">My work at {esc(co)}</a></li>')
 
 def proj_row(s,t,d,tg,th):
     status = '<span class="proj-row__status">Ongoing</span>' if s in ONGOING else ""
@@ -581,7 +568,7 @@ def big_tile(s,t,d,tg,th):
 # ---- projects index
 page("projects.html","Projects: drones, robots and side builds | Timothy Lee","Eight mechanical engineering projects by Timothy Lee: drones, a soft gripper, a sampling robot, and builds for clients and for fun.",
  f"""<div class="list"><div class="wrap">
-  <div class="section-head"><h1 id="list-h">Projects</h1><p>Drones, soft robots, assistive devices, and a few things built for fun. Each one went through CAD, a prototype, and more than one redesign.</p></div>
+  <div class="section-head"><h1 id="list-h">My projects</h1><p>Drones, soft robots, assistive devices, and a few things I built for fun. Each one went through CAD, a prototype, and more than one redesign.</p></div>
   <div class="grid tiles">{"".join(big_tile(*p) for p in PROJECTS)}</div>
 </div></div>""","projects")
 
@@ -602,12 +589,12 @@ proj_rows = "".join(proj_row(*p) for p in PROJECTS[:3])
 home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text hero__in">
     <div class="hero__media hero__fill">
-      {img("hexa-assembly-1.jpg","Hexacopter frame on a lab bench, assembled with its motors, landing legs and flight electronics","","(max-width: 639px) 100vw, 1280px",lazy=False,extra=' style="--ly-pos: 50% 45%; --ly-pos-phone: 50% 30%"',small=100000)}
+      {img("hexa-assembly-1.jpg","Hexacopter frame on a lab bench, assembled with its motors, landing legs and flight electronics","","(max-width: 639px) 100vw, 1280px",lazy=False,extra=' style="--ly-pos: 72% 45%; --ly-pos-phone: 50% 30%"',small=100000)}
       <div class="hero__over">
         <div>
           <h1 id="hero-h">Timothy Lee, mechanical engineer</h1>
-          <p class="hero__lead">Third-year mechanical engineering student at Northeastern. I design and build drones, soft robots and vacuum parts. Steel molds are cut for my SharkNinja airflow part, projected at 500,000 units.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="{MAILTO}">{MAIN_ACTION}{ARROW}</a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
+          <p class="hero__lead">I'm finishing my mechanical engineering degree at Northeastern this fall. I design and build drones, soft robots and vacuum parts, and the airflow part I designed at SharkNinja is headed for a projected 500,000 units.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#projects">My projects{ARROW}</a><a class="btn btn--secondary" href="#experience">My work experience</a></div>
         </div>
       </div>
     </div>
@@ -616,7 +603,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 
 <section class="section" id="experience" aria-labelledby="xp-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="xp-h">Co-ops at Notch and SharkNinja</h2><p>Two mechanical engineering co-ops, each written up as a case study.</p></div>
+    <div class="section-head"><h2 id="xp-h">Work Experiences</h2><p>Two mechanical engineering co-ops. I wrote up what I worked on at each.</p></div>
     <div class="grid grid--top">
       <ul class="rows xp-rows span-6">{xp_rows}</ul>
       <div class="frame frame--photo xp-photo span-6 start-7">{img("sn-castellation-2.jpg","Castellated vacuum nozzle prototype clamped in a test rig at SharkNinja","frame__img","(max-width: 1023px) 100vw, 628px")}</div>
@@ -626,7 +613,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 
 <section class="section ground-inverse" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <div class="section-head section-head--split"><div><h2 id="projects-h">Drones and robots built at Northeastern</h2><p>Two aircraft, a sampling robot with a patent pending, and a soft gripper cast in silicone.</p></div><a class="link" href="projects.html">See all projects</a></div>
+    <div class="section-head section-head--split"><div><h2 id="projects-h">Drones and robots I've built</h2><p>Two aircraft, a sampling robot with a patent pending, and a soft gripper I cast in silicone.</p></div><a class="link" href="projects.html">All my projects</a></div>
     <div class="grid grid--top">
       <ul class="proj-rows span-6">{proj_rows}</ul>
       {feature}
@@ -636,7 +623,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 
 <section class="section" id="builds" aria-labelledby="builds-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="builds-h">Client work and side projects</h2><p>A powder board for a physical therapy client, and three builds from class and home.</p></div>
+    <div class="section-head"><h2 id="builds-h">Client work and side projects</h2><p>A powder board I built for a physical therapy client, and three builds from class and home.</p></div>
     <div class="grid grid--top" data-peek>
       <ul class="rows span-6">{rows}</ul>
       <div class="frame frame--photo frame--fill span-6 start-7">{peek_imgs}</div>
@@ -647,7 +634,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 <section class="section" id="about" aria-labelledby="about-h">
   <div class="wrap grid grid--top">
     <div class="span-6">
-      <div class="section-head"><h2 id="about-h">About Timothy</h2><p>Third-year mechanical engineering student at Northeastern University, from Boston.</p></div>
+      <div class="section-head"><h2 id="about-h">About me</h2><p>I'm from Boston and finishing my mechanical engineering degree at Northeastern this fall.</p></div>
       <div class="about-copy">
         <p>At school I'm in NURobotics and Rev, an entrepreneurship club. Outside class I hike, camp, travel and play spikeball and table tennis. Next I want to learn as much as I can in industry, then start a tech company.</p>
       </div>
