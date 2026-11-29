@@ -209,3 +209,11 @@ main > section.ring-sec.ring-on { height: calc(var(--n) * 55svh + 100svh); min-h
 .ring-on .ring-card__d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ring-on .ring-card:not(.is-front) > a { pointer-events: none; }
 @media (max-width: 639px) { #projects .ring-head p.ring-count { display: block; } }
+.ring-on .ring-stage { width: 100%; }
+@media (min-width: 640px) {
+  .ring-on .ring-card > a { grid-template-columns: 1.55fr 1fr; }
+  .ring-on .ring-card__media { aspect-ratio: auto; height: 100%; }
+  .ring-on .ring-card__body { align-content: center; padding: var(--s-7, 40px) var(--s-6); gap: var(--s-3); }
+  .ring-on .ring-card__head h3 { font-size: var(--t-h3, 1.75rem); }
+  .ring-on .ring-card__d { -webkit-line-clamp: 6; }
+}

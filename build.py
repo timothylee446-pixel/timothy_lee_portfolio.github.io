@@ -285,7 +285,7 @@ def project_page(slug,title,summary,meta,blocks,kicker,back,current,thumb=None,p
 {pager}
 </div>
 </article>"""
-    page(f"{slug}.html", f"{title}: {summary.split('.')[0][:70]} | {SITE}", summary, body, current)
+    page(f"{slug}.html", f"{title}: {summary.removeprefix('Objective: ').split('.')[0][:70]} | {SITE}", summary, body, current)
 
 
 # ---------------- content ----------------
@@ -384,10 +384,10 @@ P["hexacopter"]=("Hexacopter","Create a hexacopter drone frame that can support 
   ("p","The first two modes sit closest to the propeller operating range, so I redesigned the mount around them."),
  ])
 
-P["pneumatic-gripper"]=("Pneumatic Gripper","A soft robotic end-effector for a drone that can pick up many different object shapes.",
+P["pneumatic-gripper"]=("Pneumatic Gripper","Objective: create a soft robotic end-effector for a drone that can pick up many different object shapes.",
  [("Funding","Northeastern PEAK research grant ($1,500)"),("My contribution","Everything except the pump and valve breadboard"),("Material","30A silicone")],
  [("fig","gripper-hero.jpg",""),
-  ("p","Soft robotics is a developing field in which air pumps inflate a shape so that it actuates under different pressures. Skills used: researching, writing a research proposal, making molds, iterative design, pumps and valves, and material science."),
+  ("p","Skills used: researching, writing a research proposal, making molds, iterative design, pumps and valves, and material science."),
   ("h2","Theory"),
   ("p","One side of each finger has bellows that inflate under higher internal pressure while the other side stays the same length. That makes the finger curl."),
   ("fig","gripper-theory-1.jpg","A basic inflatable gripper in action"),
@@ -612,7 +612,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 
 <section class="section" id="experience" aria-labelledby="xp-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="xp-h">Work Experiences</h2><p>Two mechanical engineering co-ops. I wrote up what I worked on at each.</p></div>
+    <div class="section-head"><h2 id="xp-h">Work Experiences</h2></div>
     <div class="grid grid--top">
       <ul class="rows xp-rows span-6">{xp_rows}</ul>
       <div class="frame frame--photo xp-photo span-6 start-7">{img("sn-castellation-2.jpg","Castellated vacuum nozzle prototype clamped in a test rig at SharkNinja","frame__img","(max-width: 1023px) 100vw, 628px")}</div>
@@ -623,7 +623,7 @@ home = f"""<section class="hero hero--film" data-enter aria-labelledby="hero-h">
 <section class="ring-sec ground-inverse" id="projects" aria-labelledby="projects-h" style="--n: {len(PROJECTS)}">
   <div class="ring-pin">
     <div class="wrap section-head section-head--split ring-head">
-      <div><h2 id="projects-h">My projects</h2><p>Eight builds, from a patent-pending sampling robot to a chess set. Scroll to turn the ring.</p></div>
+      <div><h2 id="projects-h">My projects</h2><p>Eight builds, from a patent-pending sampling robot to a chess set.</p></div>
       <p class="ring-count" aria-live="polite"><span data-ring-i>1</span> of {len(PROJECTS)}</p>
     </div>
     <div class="ring-stage">

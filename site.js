@@ -114,10 +114,11 @@ if(peek && 'IntersectionObserver' in window){
   var n=cards.length, countEl=sec.querySelector('[data-ring-i]'); if(!n) return;
   sec.classList.add('ring-on');
   function size(){
-    var h=stage.clientHeight, phone=innerWidth<640;
-    var cw=Math.min(phone?innerWidth*0.72:Math.min(440,innerWidth*0.3), (h-190)/0.75);
-    cw=Math.max(200,cw);
-    sec.style.setProperty('--cw',cw+'px'); sec.style.setProperty('--ch',(cw*0.75+190)+'px');
+    var h=stage.clientHeight, phone=innerWidth<640, cw, ch;
+    if(phone){ cw=Math.max(200,Math.min(innerWidth*0.84,(h-190)/0.75)); ch=cw*0.75+190; }
+    else { // wide card, photo beside the text, as big as the screen allows
+      cw=Math.min(innerWidth*0.66,1120,(h-40)/0.56); ch=cw*0.56; }
+    sec.style.setProperty('--cw',cw+'px'); sec.style.setProperty('--ch',ch+'px');
   }
   function span(){ return Math.max(1, sec.offsetHeight-innerHeight); }
   function top(){ return sec.getBoundingClientRect().top+scrollY; }
